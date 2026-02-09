@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happy Birthday Balasubramani 🎉</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    height: 100vh;
+    background: linear-gradient(270deg, #ff6a88, #ff99ac, #845ec2);
+    background-size: 600% 600%;
+    animation: bgMove 12s ease infinite;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+@keyframes bgMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
+.card {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(18px);
+    border-radius: 30px;
+    padding: 55px;
+    text-align: center;
+    color: #fff;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+    animation: zoomIn 1.5s ease;
+    max-width: 90%;
+}
+
+@keyframes zoomIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+
+h1 {
+    font-size: 3.2rem;
+    font-weight: 800;
+    text-shadow: 0 0 25px rgba(255,255,255,0.8);
+    animation: glow 2s infinite alternate;
+}
+
+.name {
+    font-size: 2.8rem;
+    font-weight: 800;
+    color: #ffe066;
+    margin-top: 10px;
+    letter-spacing: 2px;
+    text-shadow: 0 0 25px rgba(255,224,102,0.9);
+}
+
+@keyframes glow {
+    from { text-shadow: 0 0 10px #fff; }
+    to { text-shadow: 0 0 35px #ffd6ff; }
+}
+
+p {
+    margin-top: 20px;
+    font-size: 1.2rem;
+    opacity: 0.95;
+}
+
+.cake {
+    font-size: 5.5rem;
+    margin: 25px 0;
+    animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-18px); }
+}
+
+button {
+    margin-top: 30px;
+    padding: 15px 40px;
+    font-size: 1.05rem;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(45deg, #ff4d6d, #ff8fa3);
+    color: white;
+    cursor: pointer;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: scale(1.12);
+    box-shadow: 0 18px 45px rgba(0,0,0,0.45);
+}
+
+/* Confetti */
+.confetti {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    top: -10px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <div class="cake">🎂</div>
+    <h1>Happy Birthday</h1>
+    <div class="name">BALASUBRAMANI</div>
+    <p>
+        May this year bring you success, happiness, and endless smiles 💖  
+        Enjoy every moment of your special day 🎉
+    </p>
+    <button onclick="launchConfetti()">Celebrate 🎊</button>
+</div>
+
+<script>
+function launchConfetti() {
+    for (let i = 0; i < 120; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor =
+            `hsl(${Math.random() * 360}, 100%, 70%)`;
+        confetti.style.animationDuration =
+            Math.random() * 3 + 2 + "s";
+        document.body.appendChild(confetti);
+
+        setTimeout(() => {
+            confetti.remove();
+        }, 5000);
+    }
+}
+</script>
+
+</body>
+</html>
